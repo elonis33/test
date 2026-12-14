@@ -375,3 +375,19 @@ if(!boardMode)return;const button=document.createElement('button');button.type='
 
 
 
+
+<style>
+.embedded .chart-reorder-handle{float:right;margin:0 4px 0 0;padding:1px 6px;cursor:grab;touch-action:none;user-select:none;font-size:15px;line-height:20px}
+.embedded .chart-reorder-handle:active{cursor:grabbing}
+.embedded .chart-reorder-target{outline:3px solid #ed9b25;outline-offset:1px}
+.embedded .chart-reorder-dragging{opacity:.65}
+</style>
+<script>
+(()=>{if(!embedded)return;const ids=['price','will','wratio','signedER','mfiChart'],storage='spy-williams-card-order-v1',cards=new Map(ids.map(id=>[id,document.getElementById(id)?.closest('section')]).filter(([,section])=>section));if(cards.size!==ids.length)return;
+function valid(a){return Array.isArray(a)&&a.length===ids.length&&new Set(a).size===ids.length&&a.every(id=>cards.has(id))}
+let order=ids.slice();try{const saved=JSON.parse(localStorage.getItem(storage)||'null');if(valid(saved))order=saved}catch{}
+function apply(next){if(!valid(next))return;order=next.slice();order.forEach((id,i)=>cards.get(id).style.setProperty('order',String(10+i),'important'));try{localStorage.setItem(storage,JSON.stringify(order))}catch{}requestAnimationFrame(()=>{render();parent.postMessage({type:'linked-chart-height',height:document.body.scrollHeight},'*')})}
+function move(id,target,after){if(id===target)return;const next=order.filter(x=>x!==id),i=next.indexOf(target);if(i<0)return;next.splice(i+(after?1:0),0,id);apply(next);parent.postMessage({type:'linked-chart-card-order',order:next},'*')}
+for(const [id,section] of cards){const handle=document.createElement('button');handle.type='button';handle.className='chart-reorder-handle';handle.textContent='↕';handle.title='차트 순서 이동: 드래그 또는 방향키';handle.setAttribute('aria-label',({'price':'가격','will':'Williams','wratio':'SMI','signedER':'Signed ER','mfiChart':'MFI'}[id])+' 차트 순서 이동');section.prepend(handle);let target=null;const clear=()=>{section.classList.remove('chart-reorder-dragging');for(const card of cards.values())card.classList.remove('chart-reorder-target');target=null};handle.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();handle.setPointerCapture(e.pointerId);section.classList.add('chart-reorder-dragging')});handle.addEventListener('pointermove',e=>{if(!handle.hasPointerCapture(e.pointerId))return;for(const card of cards.values())card.classList.remove('chart-reorder-target');target=null;for(const [key,card] of cards){if(key===id)continue;const r=card.getBoundingClientRect();if(e.clientY>=r.top&&e.clientY<=r.bottom&&e.clientX>=r.left&&e.clientX<=r.right){target={key,after:e.clientY>r.top+r.height/2};card.classList.add('chart-reorder-target');break}}});handle.addEventListener('pointerup',e=>{if(!handle.hasPointerCapture(e.pointerId))return;const dest=target;clear();if(dest)move(id,dest.key,dest.after)});handle.addEventListener('pointercancel',clear);handle.addEventListener('keydown',e=>{if(!['ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const i=order.indexOf(id),j=i+(e.key==='ArrowUp'?-1:1);if(j>=0&&j<order.length)move(id,order[j],j>i)})}
+addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='linked-chart-card-order'&&valid(e.data.order))apply(e.data.order)});apply(order)})();
+</script>
