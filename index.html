@@ -405,3 +405,16 @@ addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='linked-char
 <script>
 (()=>{if(!boardMode)return;const link=document.createElement('a');link.href=new URL('trading-simulation/index.html',location.href).href;link.target='_blank';link.rel='noopener';link.textContent='매매 게임';link.style.cssText='display:inline-block;padding:7px 9px;border:1px solid #a8b7c4;border-radius:4px;background:#dbe5ef;color:#263747;font-weight:700;text-decoration:none;margin:0 0 8px';document.getElementById('priceStyleControls').after(link)})();
 </script>
+
+<style id="mobile-game-chart-layout">
+@media(max-width:700px){
+  .board-mode{padding:6px}
+  .board-mode #mobilePanelScroll{display:none!important}
+  .board-mode #board{padding-right:0!important}
+  .board-mode #board>.board-panel{padding:3px}
+  .embedded section{padding:4px;margin-top:7px}
+  .embedded canvas{touch-action:pan-y}
+  .embedded canvas#price{height:245px}
+  .embedded .small canvas{height:125px}
+}
+</style>
