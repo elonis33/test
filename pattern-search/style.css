@@ -4,3 +4,5 @@
 
 .smi-heading{font-size:12px;font-weight:700;color:#344451;margin-top:8px}.smi-heading span{font-weight:400;color:#687782}.result .result-smi-reference,.result .result-smi-match{height:200px}.result .context-smi{height:220px}@media(max-width:700px){.result .result-smi-reference,.result .result-smi-match,.result .context-smi{height:180px}}
 
+#overview{touch-action:none}
+
