@@ -2,7 +2,7 @@
 
 .match-chart{cursor:pointer}.match-chart:focus-visible,.context-toggle:focus-visible{outline:3px solid #236bb1;outline-offset:2px}.context-toggle{margin-top:7px}.context-panel{margin-top:10px;padding:10px;background:#f2f7fb;border:1px solid #c9dce9;border-radius:6px}.result .context-chart{height:300px;cursor:grab}.result .context-chart:active{cursor:grabbing}.context-panel .wide{display:flex}.context-panel .context-time{margin-top:8px}@media(max-width:700px){.result .context-chart{height:225px}}
 
-.smi-heading{font-size:12px;font-weight:700;color:#344451;margin-top:8px}.smi-heading span{font-weight:400;color:#687782}.result .result-smi-reference,.result .result-smi-match{height:300px}.result .context-smi{height:320px}@media(max-width:700px){.result .result-smi-reference,.result .result-smi-match,.result .context-smi{height:350px}}
+.smi-heading{font-size:12px;font-weight:700;color:#344451;margin-top:8px}.smi-heading span{font-weight:400;color:#687782}.result .result-smi-reference,.result .result-smi-match{height:200px}.result .context-smi{height:220px}@media(max-width:700px){.result .result-smi-reference,.result .result-smi-match,.result .context-smi{height:180px}}
 
 #overview{touch-action:none}
 
