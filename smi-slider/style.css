@@ -3,3 +3,5 @@
 
 .smi-toggles{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:3px 0}.smi-toggles button{padding:3px 7px;border:1px solid #b8c5d2;border-radius:4px;background:#edf3f8;color:#263747;font:inherit;font-size:11px;cursor:pointer}.smi-toggles button[aria-pressed="false"]{opacity:.6}.marker-time{margin-left:auto;font-size:11px;color:#536374}
 
+.smi{touch-action:none;cursor:crosshair}
+
