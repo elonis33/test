@@ -220,6 +220,7 @@ if(boardMode){const ids=['stylePriceColor','stylePriceWidth','styleSuperFastColo
 <script>
 (()=>{if(!boardMode)return;const link=document.createElement('a');link.href=new URL('pattern-search/index.html',location.href).href;link.target='_blank';link.rel='noopener';link.textContent='유사 차트 찾기';link.style.cssText='display:inline-block;padding:7px 9px;border:1px solid #a8b7c4;border-radius:4px;background:#dbe5ef;color:#263747;font-weight:700;text-decoration:none;margin:0 0 8px 6px';const game=[...document.querySelectorAll('a')].find(a=>a.textContent==='매매 게임');(game||document.getElementById('priceStyleControls')).after(link)})();
 </script>
+<script>(()=>{if(!boardMode)return;const link=document.createElement('a');link.href=new URL('smi-slider/index.html',location.href).href;link.target='_blank';link.rel='noopener';link.textContent='SMI 실시간 설정';link.style.cssText='display:inline-block;padding:7px 9px;border:1px solid #a8b7c4;border-radius:4px;background:#dbe5ef;color:#263747;font-weight:700;text-decoration:none;margin:0 0 8px 6px';const pattern=[...document.querySelectorAll('a')].find(a=>a.textContent==='유사 차트 찾기');(pattern||document.getElementById('priceStyleControls')).after(link)})();</script>
 </body></html>
 
 
