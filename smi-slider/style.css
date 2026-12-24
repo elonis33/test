@@ -5,3 +5,5 @@
 
 .smi{touch-action:none;cursor:crosshair}
 
+canvas:focus-visible{outline:2px solid #3878b8;outline-offset:2px}
+
