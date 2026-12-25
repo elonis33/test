@@ -3,3 +3,5 @@
 
 .header-actions{display:flex;align-items:center;gap:8px}.back-link{display:inline-block;padding:7px;border:1px solid #b9c6cf;border-radius:5px;background:#fffdf7;color:#24313b;text-decoration:none;font-weight:650}@media(max-width:700px){.header-actions{gap:4px}.back-link,#helpBtn{font-size:11px;padding:6px}}
 
+.clock-heading{display:flex;align-items:center;gap:7px;flex-wrap:wrap}#sessionNotice{color:#a82020;background:#ffe3b6;border:1px solid #e68b31;border-radius:5px;padding:2px 4px;font-size:12px}#sessionNotice button{padding:3px 6px;margin-left:3px;font-size:11px}
+
