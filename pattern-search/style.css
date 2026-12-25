@@ -10,3 +10,5 @@
 
 #overviewSmi{height:260px;margin:6px 0 12px}@media(max-width:700px){#overviewSmi{height:230px}}
 
+.controls .gap-option{display:flex;flex-direction:row;align-items:center;gap:6px;margin:5px 0;color:#344451;font-weight:600}.gap-option input{width:auto!important}
+
