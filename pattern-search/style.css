@@ -6,3 +6,5 @@
 
 #overview{touch-action:none}
 
+#selectMode[aria-pressed="true"],#zoomMode[aria-pressed="true"]{background:#236bb1;color:#fff;border-color:#236bb1}
+
