@@ -478,6 +478,8 @@ addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='linked-char
 
 
 <style>
+.embedded .small canvas#wratio,.embedded .small canvas#signedER{height:200px}
+@media(max-width:700px){.embedded .small canvas#wratio,.embedded .small canvas#signedER{height:225px}}
 .board-mode #board>.board-panel.timeframe-hidden,#mobilePanelTabs button.timeframe-hidden{display:none!important}
 @media(min-width:701px){.board-mode #board{grid-template-columns:repeat(var(--visible-timeframe-columns,4),minmax(380px,1fr));min-width:var(--visible-timeframe-min-width,1570px)}}
 </style><script>
