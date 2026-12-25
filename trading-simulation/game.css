@@ -5,3 +5,5 @@
 
 .clock-heading{display:flex;align-items:center;gap:7px;flex-wrap:wrap}#sessionNotice{color:#a82020;background:#ffe3b6;border:1px solid #e68b31;border-radius:5px;padding:2px 4px;font-size:12px}#sessionNotice button{padding:3px 6px;margin-left:3px;font-size:11px}
 
+#resumeSession{background:#ffe3b6;border-color:#e68b31;color:#922d1c}@media(max-width:700px){.step-buttons:has(#resumeSession:not([hidden])){grid-template-columns:1fr 1fr 1fr}}
+
