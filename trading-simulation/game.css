@@ -7,7 +7,5 @@
 
 #resumeSession{background:#ffe3b6;border-color:#e68b31;color:#922d1c}@media(max-width:700px){.step-buttons:has(#resumeSession:not([hidden])){grid-template-columns:1fr 1fr 1fr}}
 
-.settings-link{width:100%;min-height:75px;resize:vertical;font:12px system-ui;color:#24313b}#useLocalSettings{font-size:12px}@media(max-width:700px){.header-actions{flex-wrap:wrap;justify-content:flex-end}#shareSettings{font-size:11px;padding:6px}}
 
-.settings-sharing{max-width:2000px;margin:4px auto}.settings-sharing .note{margin:4px 0}
 
