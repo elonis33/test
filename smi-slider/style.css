@@ -9,3 +9,5 @@ canvas:focus-visible{outline:2px solid #3878b8;outline-offset:2px}
 
 .ema-legend{font-size:11px;font-weight:600;margin-left:8px}.ema-legend span:first-child{color:#e24e54}.ema-legend span:last-child{color:#8b55c4}
 
+.ema-gap{height:240px}.gap-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 2px}.gap-settings label{display:flex;gap:6px;align-items:center;font-size:12px}.gap-settings input[type=range]{min-width:30px;flex:1;accent-color:#2d86a2}.gap-settings input[type=number]{width:65px}.gap-value{font-size:11px;color:#536374;font-weight:normal}@media(max-width:800px){.ema-gap{height:220px}}
+
