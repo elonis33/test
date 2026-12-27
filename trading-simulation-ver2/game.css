@@ -17,3 +17,5 @@
 /* Keep trade controls compact while retaining the active messages. */
 .controls{padding:3px 8px;gap:6px}.controls button,.controls #next{padding:4px 7px;line-height:1.2}.controls #message:empty{display:none}@media(max-width:700px){body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}.controls{padding:3px 6px calc(3px + env(safe-area-inset-bottom,0px))}.trade-buttons,.step-buttons{gap:3px}.step-buttons{margin-top:2px}.controls button,.controls #next{padding:4px 3px;line-height:1.2}.controls #message{height:auto;max-height:2.5em;line-height:1.25;overflow:auto}.controls #message:not(:empty){margin-top:2px}}
 
+@media(max-width:700px){header,.header-actions{flex-wrap:wrap}}
+
