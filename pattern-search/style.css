@@ -12,3 +12,5 @@
 
 .controls .gap-option{display:flex;flex-direction:row;align-items:center;gap:6px;margin:5px 0;color:#344451;font-weight:600}.gap-option input{width:auto!important}
 
+
+#overviewGap{height:220px;margin:6px 0 12px}.result .result-gap-reference,.result .result-gap-match{height:180px}.result .context-gap{height:200px}@media(max-width:700px){#overviewGap{height:190px}.result .result-gap-reference,.result .result-gap-match,.result .context-gap{height:170px}}
