@@ -4,3 +4,5 @@ details pre{max-width:420px;max-height:260px;overflow:auto;white-space:pre-wrap;
 
 .replay-link{display:inline-block;padding:6px 8px;margin-left:4px;border:1px solid #b8c5d2;border-radius:5px;background:#e2edf7;color:#205f91;text-decoration:none}
 
+@media(max-width:700px){.history-table th:last-child,.history-table td:last-child{position:sticky;right:0;background:#fffdf7;box-shadow:-3px 0 5px #00000012;z-index:1}.history-table th:last-child{z-index:2}}
+
