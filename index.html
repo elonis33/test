@@ -288,20 +288,20 @@ canvas.addEventListener('contextmenu',e=>e.preventDefault());canvas.addEventList
  let flowMemo=null;
  function tradeFlowValues(){
   const first=bars[0],last=bars.at(-1);if(flowMemo&&flowMemo.length===bars.length&&flowMemo.first===first&&flowMemo.last===last)return flowMemo;
-  const deltas=new Array(bars.length),cumulative=new Array(bars.length),breaks=new Array(bars.length).fill(false);let sum=0;
+  const deltas=new Array(bars.length),cumulative=new Array(bars.length),breaks=new Array(bars.length).fill(false),origins=new Array(bars.length).fill(-1);let sum=0,origin=-1;
   for(let i=0;i<bars.length;i++){
    const bar=bars[i];
-   if(i>0){const previous=bars[i-1].time,span=tf*60000,diff=bar.time-previous,weekend=diff<=2*86400000+span&&isClosedWeekend(previous+span)&&isClosedWeekend(bar.time-span);if(diff!==span&&!weekend){sum=0;breaks[i]=true}}
-   if(!Number.isFinite(bar.volume)||!Number.isFinite(bar.takerBuy)||bar.takerBuy<0||bar.takerBuy>bar.volume+1e-7){deltas[i]=cumulative[i]=null;sum=0;continue}
-   deltas[i]=2*bar.takerBuy-bar.volume;sum+=deltas[i];cumulative[i]=sum;
+   if(i>0){const previous=bars[i-1].time,span=tf*60000,diff=bar.time-previous,weekend=diff<=2*86400000+span&&isClosedWeekend(previous+span)&&isClosedWeekend(bar.time-span);if(diff!==span&&!weekend){sum=0;origin=-1;breaks[i]=true}}
+   if(!Number.isFinite(bar.volume)||!Number.isFinite(bar.takerBuy)||bar.takerBuy<0||bar.takerBuy>bar.volume+1e-7){deltas[i]=cumulative[i]=null;sum=0;origin=-1;continue}
+   if(origin<0)origin=i;origins[i]=origin;deltas[i]=2*bar.takerBuy-bar.volume;sum+=deltas[i];cumulative[i]=sum;
   }
-  flowMemo={length:bars.length,first,last,delta:deltas,cvd:cumulative,breaks};return flowMemo;
+  flowMemo={length:bars.length,first,last,delta:deltas,cvd:cumulative,breaks,origins};return flowMemo;
  }
  window.__tradeFlowData=()=>tradeFlowValues();
  function drawTradeFlow(){
   if(!bars.length)return;
-  const visible=view(),{delta:deltas,cvd:cumulative,breaks}=tradeFlowValues(),firstValid=deltas.findIndex(Number.isFinite);
-  section.querySelector('.trade-cvd-origin').textContent=firstValid>=0?'· '+time(bars[firstValid].time)+'부터 누적':'· 체결 데이터 대기';
+  const visible=view(),{delta:deltas,cvd:cumulative,breaks,origins}=tradeFlowValues(),origin=origins[visible.b];
+  section.querySelector('.trade-cvd-origin').textContent=origin>=0?'· '+time(bars[origin].time)+'부터 누적':'· 체결 데이터 대기';
   for(const [canvas,values,histogram] of [[delta,deltas,true],[cvd,cumulative,false]]){
    const [ctx,w,h]=setup(canvas),left=chartLeft(canvas),right=chartRight(w,left),top=12,bottom=24;
    ctx.clearRect(0,0,w,h);const slice=values.slice(visible.a,visible.b+1).filter(Number.isFinite);
