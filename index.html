@@ -274,17 +274,22 @@ canvas.addEventListener('contextmenu',e=>e.preventDefault());canvas.addEventList
 
 <style>
 .embedded #tradeDeltaChart,.embedded #tradeCvdChart{height:170px}
-.delta-cvd-note{font-size:11px;color:#6a7480;margin:3px 4px}.absorption-legend{font-size:11px;line-height:1.5;color:#596671;margin:4px}.absorption-sell{color:#087a62}.absorption-buy{color:#b83f20}
+.delta-cvd-note{font-size:11px;color:#6a7480;margin:3px 4px}.embedded .trade-flow-card.chart-collapsed>h2:not(:first-of-type){display:none!important}.absorption-legend{font-size:11px;line-height:1.5;color:#596671;margin:4px}.absorption-sell{color:#087a62}.absorption-buy{color:#b83f20}
 </style>
 <script>
 (()=>{
  if(!embedded)return;
  const anchor=document.getElementById('mfiChart')?.closest('section')||document.getElementById('signedER')?.closest('section');
  if(!anchor)return;
- const section=document.createElement('section');section.className='small';section.style.order='15';
+ const section=document.createElement('section');section.className='small trade-flow-card chart-visibility-section';section.style.order='15';
  section.innerHTML='<h2>체결 델타</h2><canvas id="tradeDeltaChart" aria-label="봉별 공격적 매수량과 매도량의 차이"></canvas><h2>CVD <span class="trade-cvd-origin"></span></h2><canvas id="tradeCvdChart" aria-label="공격적 체결 델타 누적 차트"></canvas><div class="delta-cvd-note">거래량 단위 · 데이터가 없는 구간에서는 누적을 다시 시작합니다.</div><div class="absorption-legend"><b class="absorption-sell">■ 매도 흡수 후보</b> <b class="absorption-buy">■ 매수 흡수 후보</b> · 5봉 델타 ±20% 이상 · 가격 변화 ±0.5 ATR20 이내 · 직전 20봉 고저 부근(0.25 ATR20) · 진행 봉은 변동 가능</div>';
  anchor.after(section);
  const delta=section.querySelector('#tradeDeltaChart'),cvd=section.querySelector('#tradeCvdChart');
+ const visibilityKey='spy-dashboard-chart-visibility-v1',visibilityButton=document.createElement('button');visibilityButton.type='button';visibilityButton.className='chart-visibility-button';visibilityButton.setAttribute('aria-label','체결 델타와 CVD 차트 숨김 또는 표시');section.prepend(visibilityButton);
+ function setFlowHidden(hidden){section.classList.toggle('chart-collapsed',hidden);visibilityButton.textContent=hidden?'표시':'숨김';visibilityButton.setAttribute('aria-expanded',String(!hidden));try{const saved=JSON.parse(localStorage.getItem(visibilityKey)||'{}')||{};saved['trade-flow']=hidden;localStorage.setItem(visibilityKey,JSON.stringify(saved))}catch{}requestAnimationFrame(()=>{render();parent.postMessage({type:'linked-chart-height',height:document.body.scrollHeight},'*')})}
+ let initialHidden=false;try{initialHidden=JSON.parse(localStorage.getItem(visibilityKey)||'{}')?.['trade-flow']===true}catch{}setFlowHidden(initialHidden);
+ visibilityButton.addEventListener('click',()=>{const hidden=!section.classList.contains('chart-collapsed');setFlowHidden(hidden);parent.postMessage({type:'linked-chart-visibility',chart:'trade-flow',hidden},'*')});
+ addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='linked-chart-visibility'&&e.data.chart==='trade-flow'&&typeof e.data.hidden==='boolean')setFlowHidden(e.data.hidden)});
  let flowMemo=null;
  function tradeFlowValues(){
   const first=bars[0],last=bars.at(-1);if(flowMemo&&flowMemo.length===bars.length&&flowMemo.first===first&&flowMemo.last===last)return flowMemo;
@@ -318,7 +323,7 @@ canvas.addEventListener('contextmenu',e=>e.preventDefault());canvas.addEventList
   for(let i=visible.a;i<=visible.b;i++){const type=absorption[i];if(!type)continue;const x0=left+width*warp((i-visible.a-.5)/span),x1=left+width*warp((i-visible.a+.5)/span);ctx.fillStyle=type>0?'rgba(0,164,120,.23)':'rgba(238,111,43,.23)';ctx.fillRect(x0,top,Math.max(2,x1-x0),h-top-bottom)}ctx.restore();
  }
  function drawTradeFlow(){
-  if(!bars.length)return;
+  if(!bars.length||section.classList.contains('chart-collapsed'))return;
   const visible=view(),{delta:deltas,cvd:cumulative,breaks,origins,absorption}=tradeFlowValues(),origin=origins[visible.b];
   section.querySelector('.trade-cvd-origin').textContent=origin>=0?'· '+time(bars[origin].time)+'부터 누적':'· 체결 데이터 대기';
   for(const [canvas,values,histogram] of [[delta,deltas,true],[cvd,cumulative,false]]){
@@ -466,12 +471,12 @@ if(!boardMode)return;const button=document.createElement('button');button.type='
 .embedded .chart-reorder-dragging{opacity:.65}
 </style>
 <script>
-(()=>{if(!embedded)return;const ids=['price','will','wratio','signedER','mfiChart'],storage='spy-williams-card-order-v1',cards=new Map(ids.map(id=>[id,document.getElementById(id)?.closest('section')]).filter(([,section])=>section));if(cards.size!==ids.length)return;
+(()=>{if(!embedded)return;const ids=['price','will','wratio','signedER','mfiChart','tradeDeltaChart'],storage='spy-williams-card-order-v1',cards=new Map(ids.map(id=>[id,document.getElementById(id)?.closest('section')]).filter(([,section])=>section));if(cards.size!==ids.length)return;
 function valid(a){return Array.isArray(a)&&a.length===ids.length&&new Set(a).size===ids.length&&a.every(id=>cards.has(id))}
-let order=ids.slice();try{const saved=JSON.parse(localStorage.getItem(storage)||'null');if(valid(saved))order=saved}catch{}
+let order=ids.slice();try{const saved=JSON.parse(localStorage.getItem(storage)||'null');if(valid(saved))order=saved;else if(Array.isArray(saved)&&saved.length===ids.length-1&&valid([...saved,'tradeDeltaChart']))order=[...saved,'tradeDeltaChart']}catch{}
 function apply(next){if(!valid(next))return;order=next.slice();order.forEach((id,i)=>cards.get(id).style.setProperty('order',String(10+i),'important'));try{localStorage.setItem(storage,JSON.stringify(order))}catch{}requestAnimationFrame(()=>{render();parent.postMessage({type:'linked-chart-height',height:document.body.scrollHeight},'*')})}
 function move(id,target,after){if(id===target)return;const next=order.filter(x=>x!==id),i=next.indexOf(target);if(i<0)return;next.splice(i+(after?1:0),0,id);apply(next);parent.postMessage({type:'linked-chart-card-order',order:next},'*')}
-for(const [id,section] of cards){const handle=document.createElement('button');handle.type='button';handle.className='chart-reorder-handle';handle.textContent='↕';handle.title='차트 순서 이동: 드래그 또는 방향키';handle.setAttribute('aria-label',({'price':'가격','will':'Williams','wratio':'SMI','signedER':'EMA 100 − EMA 200','mfiChart':'MFI'}[id])+' 차트 순서 이동');section.prepend(handle);let target=null;const clear=()=>{section.classList.remove('chart-reorder-dragging');for(const card of cards.values())card.classList.remove('chart-reorder-target');target=null};handle.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();handle.setPointerCapture(e.pointerId);section.classList.add('chart-reorder-dragging')});handle.addEventListener('pointermove',e=>{if(!handle.hasPointerCapture(e.pointerId))return;for(const card of cards.values())card.classList.remove('chart-reorder-target');target=null;for(const [key,card] of cards){if(key===id)continue;const r=card.getBoundingClientRect();if(e.clientY>=r.top&&e.clientY<=r.bottom&&e.clientX>=r.left&&e.clientX<=r.right){target={key,after:e.clientY>r.top+r.height/2};card.classList.add('chart-reorder-target');break}}});handle.addEventListener('pointerup',e=>{if(!handle.hasPointerCapture(e.pointerId))return;const dest=target;clear();if(dest)move(id,dest.key,dest.after)});handle.addEventListener('pointercancel',clear);handle.addEventListener('keydown',e=>{if(!['ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const i=order.indexOf(id),j=i+(e.key==='ArrowUp'?-1:1);if(j>=0&&j<order.length)move(id,order[j],j>i)})}
+for(const [id,section] of cards){const handle=document.createElement('button');handle.type='button';handle.className='chart-reorder-handle';handle.textContent='↕';handle.title='차트 순서 이동: 드래그 또는 방향키';handle.setAttribute('aria-label',({'price':'가격','will':'Williams','wratio':'SMI','signedER':'EMA 100 − EMA 200','mfiChart':'MFI','tradeDeltaChart':'체결 델타·CVD'}[id])+' 차트 순서 이동');section.prepend(handle);let target=null;const clear=()=>{section.classList.remove('chart-reorder-dragging');for(const card of cards.values())card.classList.remove('chart-reorder-target');target=null};handle.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();handle.setPointerCapture(e.pointerId);section.classList.add('chart-reorder-dragging')});handle.addEventListener('pointermove',e=>{if(!handle.hasPointerCapture(e.pointerId))return;for(const card of cards.values())card.classList.remove('chart-reorder-target');target=null;for(const [key,card] of cards){if(key===id)continue;const r=card.getBoundingClientRect();if(e.clientY>=r.top&&e.clientY<=r.bottom&&e.clientX>=r.left&&e.clientX<=r.right){target={key,after:e.clientY>r.top+r.height/2};card.classList.add('chart-reorder-target');break}}});handle.addEventListener('pointerup',e=>{if(!handle.hasPointerCapture(e.pointerId))return;const dest=target;clear();if(dest)move(id,dest.key,dest.after)});handle.addEventListener('pointercancel',clear);handle.addEventListener('keydown',e=>{if(!['ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const i=order.indexOf(id),j=i+(e.key==='ArrowUp'?-1:1);if(j>=0&&j<order.length)move(id,order[j],j>i)})}
 addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='linked-chart-card-order'&&valid(e.data.order))apply(e.data.order)});apply(order)})();
 </script>
 
