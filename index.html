@@ -320,7 +320,7 @@ canvas.addEventListener('contextmenu',e=>e.preventDefault());canvas.addEventList
  function paintAbsorption(canvas,visible,absorption,top,bottom){
   const [ctx,w,h]=setup(canvas),left=chartLeft(canvas),right=chartRight(w,left),width=w-left-right,span=Math.max(1,visible.b-visible.a);
   ctx.save();ctx.beginPath();ctx.rect(left,top,width,Math.max(0,h-top-bottom));ctx.clip();
-  for(let i=visible.a;i<=visible.b;i++){const type=absorption[i];if(!type)continue;const x0=left+width*warp((i-visible.a-.5)/span),x1=left+width*warp((i-visible.a+.5)/span);ctx.fillStyle=type>0?'rgba(0,164,120,.23)':'rgba(238,111,43,.23)';ctx.fillRect(x0,top,Math.max(2,x1-x0),h-top-bottom)}ctx.restore();
+  for(let i=visible.a;i<=visible.b;i++){const type=absorption[i];if(!type)continue;const x0=left+width*warp((i-visible.a-.5)/span),x1=left+width*warp((i-visible.a+.5)/span);ctx.fillStyle=type>0?'rgba(0,164,120,.30)':'rgba(238,111,43,.30)';ctx.fillRect(x0,top,Math.max(5,x1-x0),h-top-bottom)}ctx.restore();
  }
  function drawTradeFlow(){
   if(!bars.length||section.classList.contains('chart-collapsed'))return;
